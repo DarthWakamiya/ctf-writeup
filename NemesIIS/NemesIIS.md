@@ -12,8 +12,7 @@
 > NemesIIS starts with a bare Windows Server 2025 target exposing only IIS over HTTPS and RDP, and I got my initial shell as `darktrust\svc_web` by exploiting CVE-2026-142748 in ASP.NET through a smuggled VB.NET `#ExternalSource` path traversal into a WinSxS `default.aspx` page that reflectively loads a second-stage assembly and connects back to me, then found a stored WinSCP session in `C:\Program Files\WinSCP\WinSCP.ini` whose obfuscated password I decrypted to log in over RDP as `sarah`, abused CVE-2026-88235 (TrustFall) by making the TrustedInstaller CBS servicing stack copy my payload DLL into `C:\Windows\System32\wbem\tzres.dll` so it executed as `NETWORK SERVICE`, and finally used GodPotato to impersonate a SYSTEM token through DCOM token impersonation and read the root flag.
 
 > [!Note]
-> This is a complete walkthrough including every trial, error, and rabbit hole I hit along the way.
-
+> uhhhh.. just enjoyy
 ---
 
 ## Enumeration
@@ -357,3 +356,5 @@ GodPotato found a live SYSTEM token, impersonated it, and spawned the `type` com
 **References:**
 - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88235
 - https://github.com/crisprss/CVE-2026-88235
+- https://github.com/dinosn/CVE-2026-142748-htb-lab
+- https://github.com/anoopengineer/winscppasswd
